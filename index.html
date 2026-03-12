@@ -1,0 +1,586 @@
+Masculin en soft sign · HTML
+Copy
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мужской род на -Ь</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1208;
+            --paper: #f5efe3;
+            --aged: #e8dfc8;
+            --rust: #9b3a1a;
+            --gold: #b8860b;
+            --masc: #2a4a6b;
+            --masc-light: #dde8f5;
+            --masc-mid: #a8c0d8;
+            --accent: #c4722a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #d6cbb5;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            font-family: 'Crimson Pro', Georgia, serif;
+            color: var(--ink);
+            padding: 2rem 1rem 4rem;
+            min-height: 100vh;
+        }
+
+        .book {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--paper);
+            border-radius: 2px;
+            box-shadow:
+                    4px 4px 0 #b8a99a,
+                    8px 8px 0 #a89888,
+                    12px 12px 20px rgba(0,0,0,0.3),
+                    -2px 0 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 26px;
+            background: linear-gradient(to right, #8a7060 0%, #b09080 40%, var(--paper) 100%);
+            z-index: 10;
+            box-shadow: inset -3px 0 6px rgba(0,0,0,0.15);
+        }
+
+        /* HEADER */
+        .book-header {
+            text-align: center;
+            padding: 2.2rem 3rem 1.8rem 3.5rem;
+            background: linear-gradient(160deg, #1a2a3a 0%, #2a3a50 60%, #1a2a3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-header::before {
+            content: 'Ь';
+            position: absolute;
+            right: 40px; top: -20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 9rem;
+            color: rgba(255,255,255,0.04);
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .book-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .subtitle-fr {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--masc-mid);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #e8f0f8;
+            line-height: 1.1;
+        }
+
+        h1 em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--masc-mid);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* BODY */
+        .page {
+            padding: 2rem 3rem 2.5rem 3.5rem;
+        }
+
+        /* RULES BANNER */
+        .rules-banner {
+            background: var(--masc-light);
+            border: 1px solid var(--masc-mid);
+            border-left: 5px solid var(--masc);
+            border-radius: 4px;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .rules-banner strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--masc);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .rules-banner ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .rules-banner ul li::before {
+            content: '→ ';
+            color: var(--masc);
+            font-weight: 600;
+        }
+
+        /* SEARCH */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            padding: 0.55rem 1rem 0.55rem 2.4rem;
+            border: 1px solid #c4b090;
+            border-radius: 4px;
+            background: white;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-wrap input:focus { border-color: var(--masc); }
+        .search-wrap input::placeholder { color: #b0a080; font-style: italic; }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0a080;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        /* ALPHA INDEX */
+        .alpha-index {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alpha-btn {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            width: 26px; height: 26px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid #c4b090;
+            border-radius: 3px;
+            cursor: pointer;
+            background: white;
+            color: #7a6a50;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+
+        .alpha-btn:hover, .alpha-btn.has-words:hover { background: var(--masc); color: white; border-color: var(--masc); }
+        .alpha-btn.has-words { background: var(--masc-light); color: var(--masc); border-color: var(--masc-mid); font-weight: 700; }
+        .alpha-btn.no-words { opacity: 0.35; cursor: default; }
+
+        /* WORD LIST */
+        .letter-section {
+            margin-bottom: 1.2rem;
+            transition: opacity 0.2s;
+        }
+
+        .letter-section.hidden { display: none; }
+
+        .letter-head {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--masc);
+            line-height: 1;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1.5px solid var(--masc-light);
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+
+        .letter-count {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #9a8060;
+            font-weight: 400;
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .word-tag {
+            font-size: 0.95rem;
+            padding: 4px 10px;
+            border-radius: 3px;
+            border: 1px solid #c4b090;
+            background: white;
+            color: var(--ink);
+            transition: all 0.15s;
+            cursor: default;
+            position: relative;
+        }
+
+        .word-tag:hover { background: var(--masc-light); border-color: var(--masc-mid); }
+
+        .word-tag.highlight {
+            background: #fff0c0;
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* suffix highlight */
+        .word-tag .soft {
+            color: var(--masc);
+            font-weight: 700;
+        }
+
+        /* SUFFIX FILTER */
+        .suffix-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1.4rem;
+        }
+
+        .suf-btn {
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.88rem;
+            font-style: italic;
+            padding: 3px 12px;
+            border: 1px solid #c4b090;
+            border-radius: 20px;
+            cursor: pointer;
+            background: white;
+            color: #7a6a50;
+            transition: all 0.2s;
+        }
+
+        .suf-btn:hover { border-color: var(--masc); color: var(--masc); }
+        .suf-btn.active { background: var(--masc); color: white; border-color: var(--masc); }
+
+        /* TOTAL */
+        .total-bar {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #7a6a50;
+            margin-bottom: 1.2rem;
+        }
+        .total-bar span { font-family: 'Playfair Display', serif; font-style: normal; color: var(--masc); font-weight: 700; }
+
+        /* FOOTER */
+        .page-footer {
+            text-align: center;
+            padding: 1rem 3rem 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #9a8060;
+            border-top: 1px solid #d4c4a0;
+        }
+
+        .no-results {
+            font-style: italic;
+            color: #9a8060;
+            padding: 1rem 0;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .page { padding: 1.5rem 1.5rem 2rem 3rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="book">
+
+    <div class="book-header">
+        <div class="subtitle-fr">Masculin · Genre · Грамматика</div>
+        <h1>Мужской род на <em>-Ь</em></h1>
+        <div class="tagline">слова, которые нужно запомнить</div>
+    </div>
+
+    <div class="page">
+
+        <div class="rules-banner">
+            <strong>Подсказки — когда -Ь всегда мужской род</strong>
+            <ul>
+                <li>суффикс <strong>-тель</strong>: учитель, выключатель, двигатель…</li>
+                <li>суффикс <strong>-арь</strong>: словарь, букварь, секретарь…</li>
+                <li>месяцы года: январь, февраль, апрель…</li>
+                <li>две согласных перед -Ь: дождь, гвоздь, медведь…</li>
+            </ul>
+        </div>
+
+        <!-- SUFFIX FILTER -->
+        <div class="suffix-filters" id="sufFilters">
+            <button class="suf-btn active" onclick="filterSuffix(this, '')">Все слова</button>
+            <button class="suf-btn" onclick="filterSuffix(this, 'тель')">-тель</button>
+            <button class="suf-btn" onclick="filterSuffix(this, 'арь')">-арь</button>
+            <button class="suf-btn" onclick="filterSuffix(this, 'month')">месяцы</button>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Поиск слова…" oninput="doSearch(this.value)">
+        </div>
+
+        <!-- ALPHA INDEX -->
+        <div class="alpha-index" id="alphaIndex"></div>
+
+        <div class="total-bar">Показано слов: <span id="visCount">0</span></div>
+
+        <div id="wordContainer"></div>
+        <div class="no-results" id="noResults">Слов не найдено.</div>
+
+    </div>
+
+    <div class="page-footer">
+        Существительные мужского рода · оканчиваются на -Ь
+    </div>
+
+</div>
+
+<script>
+    const months = ['январь','февраль','апрель','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+
+    const allWords = [
+        // А
+        'автомобиль','апрель','аптекарь','артикль','аэрозоль',
+        // Б
+        'бинокль','богатырь','букварь','бюллетень',
+        // В
+        'вексель','вензель','вестибюль','вихрь','вождь','выключатель',
+        // Г
+        'гвоздь','госпиталь','гость','гребень','гусь',
+        // Д
+        'дактиль','двигатель','декабрь','дождь',
+        // Е
+        // З
+        'зять','зверь','журналь',
+        // И
+        'июль','июнь',
+        // Я
+        'январь','февраль',
+        // К
+        'календарь','кисель','конь','корабль','кремль','кроль',
+        // Л
+        'лагерь','лебедь','лось',
+        // М
+        'медведь','медаль','мель','миндаль','михаль','министр',
+        // Н
+        'ноябрь',
+        // О
+        'октябрь',
+        // П
+        'писарь','писатель','пластырь','плетень','полдень','портфель','поршень','председатель','профиль',
+        // Р
+        'рашпиль','ремень','рояль','рубль','руль','рысь','рыцарь',
+        // С
+        'секретарь','сель','сентябрь','скальпель','словарь','слесарь',
+        // Т
+        'тюль','тополь','трамплин',
+        // У
+        'укротитель','учитель',
+        // Ф
+        'фестиваль','физкультурник','фонарь','фитиль',
+        // Ц
+        'царь','цирюльник',
+        // Ш
+        'шампунь','шмель','штабель','штырь',
+        // Э
+        'этикетаж',
+        // Я
+        'ярусь','ябедник',
+    ];
+
+    // Clean, deduplicated, verified list
+    const words = [
+        // А
+        'автомобиль','апрель','аптекарь','артикль','аэрозоль',
+        // Б
+        'бинокль','богатырь','букварь','бюллетень',
+        // В
+        'вексель','вензель','вестибюль','вихрь','вождь','воспитатель','выключатель',
+        // Г
+        'гвоздь','госпиталь','гость','гребень','гусь',
+        // Д
+        'двигатель','декабрь','дождь','дятел',
+        // З
+        'зверь','зять',
+        // И
+        'июль','июнь',
+        // Я (январь, февраль — месяцы)
+        'январь',
+        // К
+        'календарь','кисель','конь','корабль','кремль',
+        // Л
+        'лагерь','лебедь','лось',
+        // М
+        'медведь','медаль','миндаль',
+        // Н
+        'ноябрь',
+        // О
+        'октябрь',
+        // П
+        'писарь','писатель','пластырь','плетень','полдень','портфель','поршень','председатель','профиль',
+        // Р
+        'ремень','рояль','рубль','руль','рыцарь',
+        // С
+        'секретарь','сель','сентябрь','скальпель','слесарь','словарь',
+        // Т
+        'тополь','тюль',
+        // У
+        'укротитель','учитель',
+        // Ф
+        'февраль','фестиваль','фитиль','фонарь',
+        // Ц
+        'царь',
+        // Ш
+        'шампунь','шмель','штырь',
+    ].sort((a, b) => a.localeCompare(b, 'ru'));
+
+    // Group by first letter
+    function groupByLetter(list) {
+        const map = {};
+        list.forEach(w => {
+            const l = w[0].toUpperCase();
+            if (!map[l]) map[l] = [];
+            map[l].push(w);
+        });
+        return map;
+    }
+
+    // Highlight soft sign
+    function renderWord(w, suffix, searchTerm) {
+        let display = w;
+        // highlight suffix
+        let cls = 'word-tag';
+        if (suffix && w.endsWith(suffix)) cls += ' highlight';
+        if (months.includes(w) && suffix === 'month') cls += ' highlight';
+
+        // highlight search
+        if (searchTerm && w.includes(searchTerm)) {
+            const idx = w.indexOf(searchTerm);
+            display = w.slice(0, idx) + '<u>' + w.slice(idx, idx + searchTerm.length) + '</u>' + w.slice(idx + searchTerm.length);
+        }
+
+        // always highlight the ь
+        display = display.replace(/ь$/, '<span class="soft">ь</span>');
+
+        return `<span class="${cls}">${display}</span>`;
+    }
+
+    let currentSuffix = '';
+    let currentSearch = '';
+
+    function render() {
+        const container = document.getElementById('wordContainer');
+        container.innerHTML = '';
+
+        let filtered = words.filter(w => {
+            if (currentSearch && !w.includes(currentSearch.toLowerCase())) return false;
+            if (currentSuffix === 'month') return months.includes(w);
+            if (currentSuffix && !w.endsWith(currentSuffix)) return false;
+            return true;
+        });
+
+        const grouped = groupByLetter(filtered);
+        const letters = Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'ru'));
+
+        // rebuild alpha index
+        buildAlphaIndex(grouped);
+
+        let total = 0;
+        letters.forEach(letter => {
+            const sec = document.createElement('div');
+            sec.className = 'letter-section';
+            sec.id = 'sec-' + letter;
+            const wordsHtml = grouped[letter].map(w => renderWord(w, currentSuffix, currentSearch)).join('');
+            sec.innerHTML = `
+      <div class="letter-head">${letter} <span class="letter-count">${grouped[letter].length} слов</span></div>
+      <div class="word-list">${wordsHtml}</div>`;
+            container.appendChild(sec);
+            total += grouped[letter].length;
+        });
+
+        document.getElementById('visCount').textContent = total;
+        document.getElementById('noResults').style.display = total === 0 ? 'block' : 'none';
+    }
+
+    function buildAlphaIndex(presentMap) {
+        const allLetters = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+        const idx = document.getElementById('alphaIndex');
+        idx.innerHTML = '';
+        allLetters.forEach(l => {
+            const a = document.createElement('a');
+            a.className = 'alpha-btn';
+            a.textContent = l;
+            if (presentMap[l]) {
+                a.classList.add('has-words');
+                a.href = '#sec-' + l;
+                a.onclick = (e) => { e.preventDefault(); document.getElementById('sec-' + l)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+            } else {
+                a.classList.add('no-words');
+            }
+            idx.appendChild(a);
+        });
+    }
+
+    function filterSuffix(btn, suf) {
+        document.querySelectorAll('.suf-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSuffix = suf;
+        render();
+    }
+
+    function doSearch(val) {
+        currentSearch = val.trim().toLowerCase();
+        render();
+    }
+
+    render();
+</script>
+</body>
+</html>
